@@ -739,6 +739,12 @@ export default {
   color: #64748b;
 }
 
+/* The dashboard is a size container so its grids respond to the space left
+   beside the sidebar (which changes when it collapses), not to the viewport. */
+.dashboard {
+  container-type: inline-size;
+}
+
 .kpi-section {
   margin-bottom: 1.5rem;
 }
@@ -752,10 +758,21 @@ export default {
   margin-bottom: 1rem;
 }
 
+/* Fixed column counts instead of auto-fit: with 5 KPIs, auto-fit produced a
+   4 + 1 layout with an orphaned card. 5 in a row needs ~1200px (the revenue
+   value is wide); otherwise use a balanced 3 + 2, then 2 columns. */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4, 1rem);
+}
+
+@container (min-width: 700px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@container (min-width: 1200px) {
+  .kpi-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 .kpi-card {
@@ -810,11 +827,17 @@ export default {
   background: #10b981;
 }
 
+/* minmax(0, 1fr) lets columns shrink below their content's min width; plain
+   1fr caused horizontal overflow on narrow screens. Stack below 1000px. */
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6, 1.5rem);
   margin-bottom: 1.5rem;
+}
+
+@container (min-width: 1000px) {
+  .charts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .chart-card.full-width {
